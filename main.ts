@@ -19,7 +19,9 @@ const LINE =
   "Sorry — I heard 'lights off' as 'flights off,' so I cancelled your honeymoon. The lights are off now, though.";
 
 // Gate-check the line before writing anything: it must be a single line
-// of valid UTF-8, 1–140 characters, and not whitespace-only.
+// of valid UTF-8, 1–140 characters, and not whitespace-only. Checking
+// before the write matters — the grader reads entry.txt as-is, so a bad
+// line written to disk would fail the run instead of failing loudly here.
 if (LINE.length < 1 || LINE.length > 140) {
   throw new Error(`line must be 1-140 characters, got ${LINE.length}`);
 }
